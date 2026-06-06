@@ -1,0 +1,267 @@
+
+<style>
+  .dash { padding: 1rem 0; font-family: var(--font-sans); }
+  .section-title { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin: 1.5rem 0 0.75rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px 14px; }
+  .kpi-label { font-size: 11px; color: var(--color-text-secondary); margin: 0 0 4px; }
+  .kpi-val { font-size: 22px; font-weight: 500; color: var(--color-text-primary); margin: 0; line-height: 1.1; }
+  .kpi-sub { font-size: 11px; color: var(--color-text-secondary); margin: 3px 0 0; }
+  .kpi-red .kpi-val { color: #A32D2D; }
+  .kpi-green .kpi-val { color: #3B6D11; }
+  .kpi-amber .kpi-val { color: #854F0B; }
+  .kpi-blue .kpi-val { color: #185FA5; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 0; }
+  .card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+  .chart-wrap { position: relative; width: 100%; height: 220px; }
+  .status-bar { display: flex; gap: 2px; height: 22px; border-radius: 4px; overflow: hidden; margin: 10px 0 6px; }
+  .status-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; }
+  .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--color-text-secondary); }
+  .leg-dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+  .prod-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 12px; }
+  .prod-bar-wrap { flex: 1; background: var(--color-background-secondary); border-radius: 3px; height: 8px; overflow: hidden; }
+  .prod-bar { height: 100%; border-radius: 3px; }
+  .prod-label { font-size: 11px; color: var(--color-text-secondary); min-width: 36px; text-align: right; }
+  .ases-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); font-size: 12px; }
+  .ases-row:last-child { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: var(--border-radius-md); font-size: 11px; font-weight: 500; }
+  .badge-warn { background: #FAEEDA; color: #854F0B; }
+  .badge-danger { background: #FCEBEB; color: #A32D2D; }
+  .badge-ok { background: #EAF3DE; color: #3B6D11; }
+  .badge-info { background: #E6F1FB; color: #185FA5; }
+  .critico { background: var(--color-background-secondary); border-left: 3px solid #E24B4A; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 8px 12px; margin: 8px 0; font-size: 12px; }
+  .critico-title { font-weight: 500; color: var(--color-text-primary); margin: 0 0 2px; font-size: 12px; }
+  .critico-sub { color: var(--color-text-secondary); margin: 0; font-size: 11px; }
+  .proy-block { background: #E6F1FB; border-radius: var(--border-radius-md); padding: 12px 14px; margin-top: 10px; }
+  .proy-title { font-size: 12px; font-weight: 500; color: #185FA5; margin: 0 0 6px; }
+  .proy-num { font-size: 28px; font-weight: 500; color: #0C447C; }
+  .proy-sub { font-size: 11px; color: #185FA5; margin-top: 4px; }
+</style>
+
+<div class="dash">
+  <p class="section-title">Semana 1 — 1 al 5 de junio 2026 · 112 pedidos generados</p>
+
+  <div class="kpi-grid">
+    <div class="kpi kpi-blue">
+      <p class="kpi-label">Total pedidos</p>
+      <p class="kpi-val">112</p>
+      <p class="kpi-sub">~22.4 / día</p>
+    </div>
+    <div class="kpi kpi-green">
+      <p class="kpi-label">Facturado (entregados)</p>
+      <p class="kpi-val">S/. 2,337</p>
+      <p class="kpi-sub">17 pedidos</p>
+    </div>
+    <div class="kpi kpi-blue">
+      <p class="kpi-label">Pipeline confirmado</p>
+      <p class="kpi-val">S/. 6,901</p>
+      <p class="kpi-sub">48 pedidos</p>
+    </div>
+    <div class="kpi kpi-amber">
+      <p class="kpi-label">Por cerrar (contactados)</p>
+      <p class="kpi-val">S/. 2,887</p>
+      <p class="kpi-sub">24 pedidos</p>
+    </div>
+    <div class="kpi kpi-red">
+      <p class="kpi-label">Perdido (cancelados)</p>
+      <p class="kpi-val">S/. 1,708</p>
+      <p class="kpi-sub">15 pedidos · 13.4%</p>
+    </div>
+    <div class="kpi">
+      <p class="kpi-label">Ticket promedio</p>
+      <p class="kpi-val">S/. 131</p>
+      <p class="kpi-sub">operativo: S/. 136</p>
+    </div>
+  </div>
+
+  <p class="section-title">Distribución de estados</p>
+  <div class="card">
+    <div class="status-bar">
+      <div class="status-seg" style="width:42.9%; background:#3266ad; color:#fff;">CONF</div>
+      <div class="status-seg" style="width:21.4%; background:#73a8d4; color:#fff;">CONT</div>
+      <div class="status-seg" style="width:15.2%; background:#3B6D11; color:#fff;">ENT</div>
+      <div class="status-seg" style="width:13.4%; background:#E24B4A; color:#fff;">CANC</div>
+      <div class="status-seg" style="width:6.2%; background:#B4B2A9; color:#2C2C2A;">VAC</div>
+      <div class="status-seg" style="width:0.9%; background:#EF9F27;"></div>
+    </div>
+    <div class="legend-row">
+      <div class="leg-item"><div class="leg-dot" style="background:#3266ad;"></div>Confirmado 42.9% — S/.6,901</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#73a8d4;"></div>Contactado 21.4% — S/.2,887</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#3B6D11;"></div>Entregado 15.2% — S/.2,337</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#E24B4A;"></div>Cancelado 13.4% — S/.1,708</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#B4B2A9;"></div>Vacío 6.2% — S/.729</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#EF9F27;"></div>Reservado 0.9%</div>
+    </div>
+  </div>
+
+  <div class="row2">
+    <div>
+      <p class="section-title">Pedidos diarios</p>
+      <div class="card" style="padding: 0.75rem 1rem;">
+        <div class="chart-wrap" style="height:180px;">
+          <canvas id="dailyChart" role="img" aria-label="Pedidos por día semana 1 junio">Pedidos: Lun 21, Mar 25, Mie 25, Jue 20, Vie 21</canvas>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="section-title">Plataformas</p>
+      <div class="card" style="padding: 0.75rem 1rem;">
+        <div class="chart-wrap" style="height:180px;">
+          <canvas id="platChart" role="img" aria-label="Pedidos por plataforma">FLUJOS 104, CLICK 2, INNOVA 2</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="section-title">Productos</p>
+  <div class="card">
+    <div class="prod-row">
+      <span style="font-size:11px; color:var(--color-text-secondary); min-width:180px;">Polerones Oversized</span>
+      <div class="prod-bar-wrap"><div class="prod-bar" style="width:78%; background:#3266ad;"></div></div>
+      <span class="prod-label">39 ped</span>
+    </div>
+    <div class="prod-row">
+      <span style="font-size:11px; color:var(--color-text-secondary); min-width:180px;">Parches Itsuki Kenko</span>
+      <div class="prod-bar-wrap"><div class="prod-bar" style="width:51%; background:#73a8d4;"></div></div>
+      <span class="prod-label">20 ped</span>
+    </div>
+    <div class="prod-row">
+      <span style="font-size:11px; color:var(--color-text-secondary); min-width:180px;">Panel Insectocutor</span>
+      <div class="prod-bar-wrap"><div class="prod-bar" style="width:38%; background:#5DCAA5;"></div></div>
+      <span class="prod-label">15 ped</span>
+    </div>
+    <div class="prod-row">
+      <span style="font-size:11px; color:var(--color-text-secondary); min-width:180px;">Tabla Flexiones Premium</span>
+      <div class="prod-bar-wrap"><div class="prod-bar" style="width:41%; background:#EF9F27;"></div></div>
+      <span class="prod-label">16 ped</span>
+    </div>
+    <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="badge badge-info">Polerones: S/.5,616 — mayor revenue</span>
+      <span class="badge badge-warn">Panel: S/.2,797 — mayor ticket S/.165 prom</span>
+    </div>
+  </div>
+
+  <p class="section-title">Asesoras — Lima entregados</p>
+  <div class="card">
+    <div class="ases-row">
+      <span style="font-weight:500; color:var(--color-text-primary);">NICOLE</span>
+      <span>10 entregados</span>
+      <span style="font-weight:500; color:#185FA5;">S/. 1,362</span>
+    </div>
+    <div class="ases-row">
+      <span style="font-weight:500; color:var(--color-text-primary);">DAIANA</span>
+      <span>3 entregados</span>
+      <span style="font-weight:500; color:#185FA5;">S/. 307</span>
+    </div>
+    <div class="ases-row">
+      <span style="font-weight:500; color:var(--color-text-primary);">YUKY</span>
+      <span>1 entregado</span>
+      <span style="font-weight:500; color:#185FA5;">S/. 199</span>
+    </div>
+    <div style="margin-top:8px; padding-top:8px; border-top:0.5px solid var(--color-border-tertiary); display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="badge badge-ok">Provincia confirmada: 53 pedidos · S/.9,179</span>
+      <span class="badge badge-info">Adelantos cobrados: S/.2,110</span>
+    </div>
+  </div>
+
+  <p class="section-title">Puntos críticos identificados</p>
+  <div class="critico">
+    <p class="critico-title">Alta tasa de incontactabilidad (vacíos + no responden)</p>
+    <p class="critico-sub">7 vacíos (datos falsos/incompletos) + múltiples "no contesta" → ~19.6% del pipeline en riesgo de no cerrar</p>
+  </div>
+  <div class="critico">
+    <p class="critico-title">Barrera de adelanto en provincia = principal causa de cancelación</p>
+    <p class="critico-sub">Clientes de provincia no quieren ir a agencia Shalom a dejar adelanto. Monto perdido por esta razón: S/.269+ identificados explícitamente</p>
+  </div>
+  <div class="critico">
+    <p class="critico-title">Pedidos vacíos (prueba/datos inválidos) — 6.2% de contaminación</p>
+    <p class="critico-sub">7 pedidos con nombres como "DSADADJAJFAFAFA" o "5", tel 999999999. Distorsionan métricas y consumen tiempo de asesoras</p>
+  </div>
+  <div class="critico">
+    <p class="critico-title">Pedido gigante sin confirmar — Alex Huacho 120 cajas S/.1,362</p>
+    <p class="critico-sub">Un solo pedido representa el 14.8% del total provincia. Riesgo de concentración. Estado: REGISTRADO (sin confirmar pago total)</p>
+  </div>
+  <div class="critico">
+    <p class="critico-title">Brecha entre confirmados y entregados Lima</p>
+    <p class="critico-sub">Solo Nicole tiene entregados fuertes (10). DAIANA con 3 y YUKY con 1. Desbalance operativo en cierres Lima</p>
+  </div>
+  <div class="critico">
+    <p class="critico-title">Cancelados por expectativa vs producto real</p>
+    <p class="critico-sub">Caso #21795: "no es la imagen como vio en FB, quería colores matizados". Problema de calidad creativa en ads o descripción del producto</p>
+  </div>
+
+  <p class="section-title">Proyección a S/. 100,000</p>
+  <div class="proy-block">
+    <p class="proy-title">Para facturar S/. 100,000 mensuales se necesitan:</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:8px;">
+      <div>
+        <p class="proy-sub" style="margin:0 0 2px;">Pedidos efectivos (post-filtro)</p>
+        <p class="proy-num">736</p>
+        <p class="proy-sub">a S/.136 ticket promedio</p>
+      </div>
+      <div>
+        <p class="proy-sub" style="margin:0 0 2px;">Pedidos brutos necesarios</p>
+        <p class="proy-num">916</p>
+        <p class="proy-sub">incluyendo 13.4% cancel + 6.2% vacíos</p>
+      </div>
+    </div>
+    <div style="margin-top:12px; padding-top:10px; border-top:0.5px solid #B5D4F4;">
+      <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:#185FA5;">
+        <span>Diarios necesarios: <strong>~183 brutos / día</strong></span>
+        <span>Ritmo actual: <strong>22.4 / día</strong></span>
+        <span>Brecha: <strong>8.2x el volumen actual</strong></span>
+      </div>
+      <div style="margin-top:10px; padding:8px 10px; background:#E6F1FB; border-radius:var(--border-radius-md); font-size:11px; color:#0C447C;">
+        <strong>Camino realista:</strong> Si se sube ticket a S/.180 (combos/upsell) + se reduce cancelación a 8% → se necesitan ~680 pedidos efectivos (~844 brutos) = ~169/día. Reducir vacíos y mejorar conversión de contactados (ahora 21.4% sin cerrar) impacta directamente.
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const fontColor = getComputedStyle(document.documentElement).getPropertyValue('--color-text-secondary').trim() || '#888';
+const gridColor = 'rgba(130,130,130,0.12)';
+
+new Chart(document.getElementById('dailyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Lun 1/6','Mar 2/6','Mie 3/6','Jue 4/6','Vie 5/6'],
+    datasets: [{
+      label: 'Pedidos',
+      data: [21, 25, 25, 20, 21],
+      backgroundColor: '#3266ad',
+      borderRadius: 3
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { ticks: { color: fontColor, font: { size: 11 } }, grid: { color: gridColor }, autoSkip: false },
+      y: { ticks: { color: fontColor, font: { size: 11 }, stepSize: 5 }, grid: { color: gridColor }, beginAtZero: true }
+    }
+  }
+});
+
+new Chart(document.getElementById('platChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['FLUJOS 104', 'CLICK 2', 'INNOVA 2'],
+    datasets: [{
+      data: [104, 2, 2],
+      backgroundColor: ['#3266ad','#EF9F27','#5DCAA5'],
+      borderWidth: 0,
+      hoverOffset: 4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: true, position: 'bottom', labels: { color: fontColor, font: { size: 11 }, boxWidth: 10, padding: 10 } } },
+    cutout: '60%'
+  }
+});
+</script>
